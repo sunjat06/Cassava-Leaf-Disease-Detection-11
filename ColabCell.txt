@@ -1,0 +1,15 @@
+from google.colab import files as download_files
+from zipfile import ZipFile, ZIP_DEFLATED
+
+result = out / "CassavaResults.zip"
+with ZipFile(result, "w", ZIP_DEFLATED) as z:
+    for f in ["encoder.keras", "head.keras", "svm.npz",
+              "part0.npy", "part1.npy", "comparison.csv"]:
+        z.write(app / f, f)
+    for f in ["predictions.csv", "epochs.csv", "learning.png", "confusion.png"]:
+        z.write(out / f, f)
+    for label in labels:
+        z.write(app / f"{label}.png", f"{label}.png")
+
+print(result)
+download_files.download(str(result))
